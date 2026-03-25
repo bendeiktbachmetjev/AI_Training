@@ -1,0 +1,15 @@
+{
+  "name": "ai-training-presentation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Minimal presentation web app (static) served for Railway.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

@@ -1,0 +1,129 @@
+.people-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.people-grid.is-three {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
+}
+
+.people-grid.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.people-grid.no-captions .person-card figcaption {
+  display: none;
+}
+
+.person-card {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  animation: cardReveal 520ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.person-card img {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 26vw, 360px);
+  object-fit: cover;
+}
+
+.person-card img[data-fit="contain"] {
+  object-fit: contain;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.person-card figcaption {
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.icon-grid {
+  margin-top: 14px;
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.icon-card {
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.05);
+  height: clamp(86px, 9vw, 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: sectionReveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.icon-card img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.slide-content.equal-rows .people-grid.is-four,
+.slide-content.equal-rows .icon-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slide-content.equal-rows .people-grid {
+  margin-top: 20px;
+}
+
+.slide-content.equal-rows .icon-grid {
+  margin-top: 16px;
+}
+
+.slide-content.equal-rows .person-card,
+.slide-content.equal-rows .icon-card {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.slide-content.equal-rows .person-card img,
+.slide-content.equal-rows .icon-card img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  padding: 0;
+  background: transparent;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}

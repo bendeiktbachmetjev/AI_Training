@@ -1,0 +1,131 @@
+.fixed-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 30;
+}
+
+.control-btn {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 9px 28px rgba(0, 0, 0, 0.34);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 78px;
+  border-radius: 16px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  transform: translateY(130%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 190ms ease, opacity 190ms ease;
+  z-index: 20;
+}
+
+.bottom-nav.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-link {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 9px 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.slide-link small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.slide-link.active {
+  border-color: var(--surface-border);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 960px) {
+  .stage {
+    padding: 8vh 5vw 16vh;
+  }
+
+  .stage.content-rich #slide-title {
+    max-width: 22ch;
+  }
+
+  .sections-list {
+    grid-template-columns: 1fr;
+  }
+
+  .people-grid,
+  .people-grid.is-three,
+  .people-grid.is-four,
+  .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .comparison-table-wrap {
+    overflow-x: auto;
+  }
+
+  .comparison-table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 640px) {
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fixed-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .control-btn {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+  }
+}
